@@ -12,6 +12,7 @@ export default function Projects() {
   const tabsRef = useRef(null);
   const pillRef = useRef(null);
   const first = useRef(true);
+  const lastLang = useRef(lang);
   const place = () => {
     const tab = tabsRef.current?.querySelector(".chipf.on"), pill = pillRef.current;
     if (!tab || !pill) return;
@@ -20,8 +21,9 @@ export default function Projects() {
   };
   useLayoutEffect(() => {
     const pill = pillRef.current;
-    if (first.current) { pill.style.transition = "none"; place(); requestAnimationFrame(() => { pill.style.transition = ""; }); first.current = false; }
+    if (first.current || lastLang.current !== lang) { pill.style.transition = "none"; place(); requestAnimationFrame(() => { pill.style.transition = ""; }); first.current = false; }
     else place();
+    lastLang.current = lang;
   }, [filter, lang]);
   /* dragging: the capsule follows the finger / mouse; letting go picks the nearest tab (a plain tap still works through the buttons) */
   const [dragKind, setDragKind] = useState(null);
@@ -57,11 +59,22 @@ export default function Projects() {
     setDragKind(null);
     if (kind === filter) place(); else setFilter(kind);
   };
+  /* the tabs change size when the language / font changes: follow every size change without animating, so the capsule never lags behind */
   useEffect(() => {
-    addEventListener("resize", place);
-    (document.fonts?.ready ?? Promise.resolve()).then(place);
-    return () => removeEventListener("resize", place);
-  }, []);
+    const snap = () => {
+      const pill = pillRef.current;
+      if (!pill || drag.current?.moved) return;
+      pill.style.transition = "none";
+      place();
+      requestAnimationFrame(() => { if (pillRef.current && !drag.current?.moved) pillRef.current.style.transition = ""; });
+    };
+    addEventListener("resize", snap);
+    (document.fonts?.ready ?? Promise.resolve()).then(snap);
+    const observer = new ResizeObserver(snap);
+    observer.observe(tabsRef.current);
+    tabsRef.current.querySelectorAll(".chipf").forEach(tab => observer.observe(tab));
+    return () => { removeEventListener("resize", snap); observer.disconnect(); };
+  }, [lang]);
   return (
     <>
       <PageHead title={t("p_page_t")} sub={t("p_page_p")} />

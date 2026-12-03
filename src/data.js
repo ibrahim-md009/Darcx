@@ -7,7 +7,7 @@ const DARCX_DATA = {
   /* ---- Contact channels. Empty values are hidden. instagram / telegram / x / tiktok: username without @;
      facebook / linkedin: page name as in the URL; email: full address ---- */
   contact: {
-    whatsapp: "972567574848" /* digits only, with country code */,
+    whatsapp: "970567574848" /* digits only, with country code */,
     email: "darcx.dev@gmail.com",
     instagram: "darcx.dev",
     telegram: "",

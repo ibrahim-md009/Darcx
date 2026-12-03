@@ -16,6 +16,17 @@ const ASK = {
 const ask = keys => ({ keys, a: ASK, wa: true });
 
 export const KNOWLEDGE = [
+  /* ───────────── everyday (Palestinian / Levantine) wording ───────────── */
+  e(["شو بتعملو", "شو بتعملوا", "ايش بتعملو", "ايش بتعملوا", "شو بتسوو", "شو بتسووا", "شو بتشتغلو", "شو بتشتغلوا", "شو شغلتكم", "شو تخصصكم", "شو بتعملو هون", "شو بتعملوا عندكم", "شو الي بتعملوه", "شو بتبنو", "شو بتبنوا", "شو بتصمموا", "شو بتعمل شركتكم", "شو هي داركس", "شو هو داركس", "مين انتو", "انتو مين", "من انتو", "انتو شو", "what do you guys do", "what do you guys build", "who are you guys", "who are you people"],
+    "احنا DARCX، استوديو برمجيات صغير 👋 بنصمّم وبنبني مواقع إلكترونية، لوحات تحكم، تطبيقات جوال وأنظمة إدارة أعمال، وبنحوّل احتياج كل نشاط لمنتج رقمي واضح وسهل الاستخدام.",
+    "We're DARCX, a small software studio 👋 We design and build websites, dashboards, mobile apps and business management systems, turning each business's need into a clear, easy-to-use digital product.",
+    { go: page("/services", "شوف الباقات", "See packages") }),
+  e(["كيف بتشتغلو", "كيف بتشتغلوا", "كيف طريقه شغلكم", "كيف شغلكم", "كيف بتتعاملو", "كيف بتتعاملوا", "شو الخطوات", "how do you work", "how does it work", "how do you guys work"],
+    "بنشتغل بفريق صغير عشان كل مشروع ياخد اهتمام مباشر ومتابعة دقيقة. بتبدأ باختيار باقة وبتبعتلنا طلبك عالواتساب أو من صفحة التواصل، وبعدين بنراجع معك تفاصيل مشروعك ✅",
+    "We work as a small team so every project gets direct attention and close follow-up. You pick a package and send your order on WhatsApp or from the Contact page, then we go through your project's details with you ✅",
+    { go: page("/contact", "تواصل معنا", "Contact us") }),
+  ask(["وين مقركم", "وين مكتبكم", "انتو وين", "من وين انتو", "وين موقعكم", "وين قاعدين", "where are you based", "where is your office", "where are you guys"]),
+  ask(["بتتعاملو بالتقسيط", "بتتعاملوا بالتقسيط", "تقسيط", "بتقبلو بنك", "بتقبلوا بنك", "تحويل بنكي", "بتقبلو فيزا", "بتقبلوا فيزا", "installments", "bank transfer", "pay by card"]),
   /* ───────────── the pages of the site ───────────── */
   e(["ماذا في الصفحه الرئيسيه", "ما هي الصفحه الرئيسيه", "الصفحه الرئيسيه", "شو في الرئيسيه", "home page", "what's on the home page", "what is on the home page", "homepage"],
     "الصفحة الرئيسية تعرّفك على داركس، وتعرض لمحة عن خدماتنا وأبرز أعمالنا والباقة المميزة، وفيها أزرار سريعة لبدء مشروعك أو مشاهدة أعمالنا 🏠",
@@ -98,7 +109,7 @@ export const KNOWLEDGE = [
     "الدومين والاستضافة غير مذكورين ضمن مميزات الباقات، وهما متاحان كخدمة منفصلة اسمها «إعداد النطاق والاستضافة»، وسعرها عند التواصل معنا 🏷️",
     "The domain and hosting aren't listed among the packages' features. They are available as a separate service called \"Domain and hosting setup\", priced when you contact us 🏷️",
     { go: page("/services", "الباقات", "Packages"), wa: true }),
-  e(["هل توجد دفعه مقدمه", "الدفع مقدما", "كيف يتم الدفع", "عربون", "down payment", "pay upfront", "deposit", "pay in advance"],
+  e(["هل توجد دفعه مقدمه", "الدفع مقدما", "كيف يتم الدفع", "عربون", "كيف بدفع", "كيف بدي ادفع", "امتى بدفع", "down payment", "pay upfront", "deposit", "pay in advance"],
     ASK.ar, ASK.en, { wa: true }),
   e(["هل يمكن ترقيه الباقه", "انتقل لباقه اعلي", "اغير الباقه", "upgrade my package", "change my package", "switch package", "upgrade the package"],
     "ناقش ذلك معنا عبر واتساب: أخبرنا بما تريده وسنرى الأنسب لمشروعك 💬",
@@ -277,7 +288,7 @@ export const KNOWLEDGE = [
   /* ───────────── things the site doesn't state: ask us ───────────── */
   ask(["هل تقدمون خصم للطلاب", "خصم للطلاب", "خصم طلاب", "خصم للجمعيات", "student discount", "discount for students", "nonprofit discount"]),
   ask(["هل لديكم ضمان", "كم مده الضمان", "warranty", "how long is the warranty", "money back"]),
-  ask(["هل تصممون شعار", "تصميم شعار", "هويه بصريه", "تصميم لوجو", "logo design", "design a logo", "brand identity design", "design my logo"]),
+  ask(["هل تصممون شعار", "تصميم شعار", "هويه بصريه", "تصميم لوجو", "بتعملو لوغو", "بتعملوا لوغو", "بتعملو لوجو", "بتعملوا لوجو", "لوغو", "logo design", "design a logo", "brand identity design", "design my logo"]),
   ask(["هل تقومون بالتصوير", "تصوير منتجات", "photography service", "do you do photography", "product photography"]),
   ask(["هل تديرون حساباتي", "ادارة حسابات التواصل", "تسويق الكتروني", "social media management", "manage my accounts", "digital marketing", "ads management"]),
   ask(["هل لديكم فرع", "هل لديكم مكتب", "زياره المكتب", "do you have an office", "visit your office", "can i visit you", "office address"]),

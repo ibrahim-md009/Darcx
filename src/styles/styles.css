@@ -3660,8 +3660,8 @@ html {
   align-items: center;
   gap: 6px;
   align-self: flex-start;
-  margin: 6px 12px 0;
-  padding: 4px 10px;
+  margin: 10px 12px 14px;
+  padding: 6px 12px;
   font: inherit;
   font-size: 0.76rem;
   font-weight: 600;
@@ -3884,7 +3884,9 @@ html {
   position: relative;
   z-index: 1;
   flex: 1 1 auto;
-  padding: 9px 22px;
+  min-width: 0;
+  padding: 9px clamp(10px, 3.4vw, 22px);
+  font-size: clamp(0.84rem, 3.7vw, 1rem);
   font-weight: 600;
   color: var(--fg);
   background: transparent;

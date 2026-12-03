@@ -34,7 +34,7 @@ function stem(word) {
 
 /* different ways of saying the same thing → the words the answers know. `add` is appended to the question when any `says` matches */
 const SYNONYMS = [
-  { says: ["شغلكم", "اشغالكم", "شغلاتكم", "شغلك", "نماذج", "نماذجكم", "انجازاتكم", "انجازات", "انجزتوه", "عملتوه", "عملتموه", "بنيتوه", "بنيتموه", "ماذا عملتم", "شو عملتو", "شو عملتوا", "شو بنيتو", "ماذا بنيتم", "ماذا صممتم", "تصاميمكم", "بورتفوليو", "بورتفوليو", "portfolio", "samples", "showcase", "case studies", "what have you done", "what did you make"], add: "اعمالكم اعمالنا مشاريعكم your work" },
+  { says: ["شغلكم", "اخر شغله", "شغله عملتوها", "اشتغلتو مع", "مع مين اشتغلتو", "عملائكم", "زبائنكم", "اشغالكم", "شغلاتكم", "شغلك", "نماذج", "نماذجكم", "انجازاتكم", "انجازات", "انجزتوه", "عملتوه", "عملتموه", "بنيتوه", "بنيتموه", "ماذا عملتم", "شو عملتو", "شو عملتوا", "شو بنيتو", "ماذا بنيتم", "ماذا صممتم", "تصاميمكم", "بورتفوليو", "بورتفوليو", "portfolio", "samples", "showcase", "case studies", "what have you done", "what did you make"], add: "اعمالكم اعمالنا مشاريعكم your work" },
   { says: ["اسعاركم", "بكم", "بكام", "بقديش", "قديش", "شقد", "بشكم", "كم بدفع", "كم ادفع", "كم السعر", "كم يكلف", "تسعيره", "رسوم", "pricing", "how much", "rates", "fees", "charge", "charges"], add: "اسعار الباقات price" },
   { says: ["كلمكم", "اكلمكم", "اراسلكم", "راسلكم", "اتواصل", "اتصل", "كلمني", "رقمكم", "ارقامكم", "ايميلكم", "بريدكم", "contact you", "reach you", "call you", "message you", "get in touch", "talk to you"], add: "التواصل معكم contact" },
   { says: ["اطلب", "احجز", "اشتري", "اشترك", "ابدا", "ابدء", "بدي موقع", "اريد موقع", "بدي تطبيق", "بدي نظام", "order", "buy", "subscribe", "get started", "start a project", "hire you", "hire"], add: "كيف اطلب order" },
