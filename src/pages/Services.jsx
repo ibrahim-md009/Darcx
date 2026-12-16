@@ -18,9 +18,11 @@ function Price({ pack }) {
   const { t } = useApp();
   return (
     <div className="pk-price">
-      <s className="pk-was" dir="ltr">
-        <span className="sr">{t("pk_was")}: </span>{pack.currency}{pack.original}
-      </s>
+      {pack.original != null && (
+        <s className="pk-was" dir="ltr">
+          <span className="sr">{t("pk_was")}: </span>{pack.currency}{pack.original}
+        </s>
+      )}
       <b className="pk-now" dir="ltr">
         <span className="sr">{t("pk_now")}: </span>{pack.currency}{pack.price}
       </b>

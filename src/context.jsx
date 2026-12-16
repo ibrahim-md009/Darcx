@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
-import data from "./data.js";
+import { initialData, fetchUpdate } from "./lib/content.js";
 
 const AppCtx = createContext(null);
 const html = document.documentElement;
@@ -13,6 +13,19 @@ export const store = {
 export function AppProvider({ children }) {
   const [lang, setLangState] = useState(html.lang === "en" ? "en" : "ar");
   const [theme, setTheme] = useState(html.dataset.theme === "light" ? "light" : "dark");
+  const [data, setData] = useState(initialData);
+  const [syncing, setSyncing] = useState(true);
+
+  /* check Firebase in the background for newly published content */
+  useEffect(() => {
+    let alive = true;
+    const timeout = setTimeout(() => setSyncing(false), 6000);
+    fetchUpdate()
+      .then(fresh => { if (alive && fresh) setData(fresh); })
+      .catch(error => console.warn("content sync failed:", error))
+      .finally(() => { clearTimeout(timeout); if (alive) setSyncing(false); });
+    return () => { alive = false; clearTimeout(timeout); };
+  }, []);
 
   /* keep <html> in sync */
   useEffect(() => {
@@ -63,10 +76,10 @@ export function AppProvider({ children }) {
   /* t("key")      -> interface text in the current language (from data.i18n)
      localize({ar, en}) -> picks the current language out of an { ar, en } object */
   const value = useMemo(() => ({
-    data, lang, theme, setLang, toggleTheme,
+    data, syncing, lang, theme, setLang, toggleTheme,
     t: key => data.i18n[lang][key],
     localize: texts => texts[lang]
-  }), [lang, theme, setLang, toggleTheme]);
+  }), [data, syncing, lang, theme, setLang, toggleTheme]);
 
   return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
 }

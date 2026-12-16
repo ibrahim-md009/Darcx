@@ -1,3 +1,4 @@
+import { asset } from "../lib/asset.js";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useApp } from "../context.jsx";
@@ -81,7 +82,7 @@ function Lightbox({ images, alt, start, onClose }) {
 
   /* warm the neighbours so stepping through is instant */
   useEffect(() => {
-    [index - 1, index + 1].forEach(i => { if (images[i]) new Image().src = "/" + images[i]; });
+    [index - 1, index + 1].forEach(i => { if (images[i]) new Image().src = asset(images[i]); });
   }, [index, images]);
 
   const onTouchStart = event => { const point = event.touches[0]; touch.current = { x: point.clientX, y: point.clientY }; };
@@ -103,7 +104,7 @@ function Lightbox({ images, alt, start, onClose }) {
         <button type="button" className="lb-x" onClick={event => { stop(event); onClose(); }} aria-label={t("c_close")}><Close /></button>
       </div>
       <div className="lb-stage">
-        <img key={index} className="lb-img" src={"/" + images[index]} alt={alt + " " + (index + 1)} draggable="false" onClick={stop}
+        <img key={index} className="lb-img" src={asset(images[index])} alt={alt + " " + (index + 1)} draggable="false" onClick={stop}
           style={{ "--dx": dir * (rtl ? -22 : 22) + "px" }} />
       </div>
       {total > 1 && (
@@ -163,7 +164,7 @@ export default function Carousel({ images, alt }) {
         <div className="car-track" ref={trackRef}>
           {shown.map((src, index) => (
             <div className="car-slide" key={src} aria-hidden={index !== activeIndex}>
-              <img src={"/" + src} alt={alt + " " + (index + 1)} loading={index === 0 ? "eager" : "lazy"} draggable="false"
+              <img src={asset(src)} alt={alt + " " + (index + 1)} loading={index === 0 ? "eager" : "lazy"} draggable="false"
                 role="button" tabIndex={index === activeIndex ? 0 : -1} aria-label={t("c_open") + " " + (index + 1)}
                 onClick={() => openAt(index)} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openAt(index); } }} />
             </div>

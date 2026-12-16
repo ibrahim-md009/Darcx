@@ -26,12 +26,16 @@ function pageId(path) {
   return ["services", "projects", "about", "contact"].find(name => path === "/" + name) || "404";
 }
 
+function safeDecode(value) {
+  try { return decodeURIComponent(value); } catch { return value; }
+}
+
 export default function App() {
   const currentLocation = useLocation();
   const path = currentLocation.pathname.replace(/\/+$/, "") || "/";
   const { t, localize, data, lang } = useApp();
   const page = pageId(path);
-  const slug = page === "project" ? path.split("/")[2] : "";
+  const slug = page === "project" ? safeDecode(path.split("/")[2]) : "";
   const prevPath = useRef(null);
 
   /* page title + description (SEO) */
@@ -50,7 +54,7 @@ export default function App() {
     const setMeta = (selector, content) => { const tag = document.querySelector(selector); if (tag) tag.setAttribute("content", content); };
     setMeta('meta[name="description"]', description); setMeta('meta[property="og:title"]', title); setMeta('meta[property="og:description"]', description);
     setMeta('meta[property="og:locale"]', lang === "ar" ? "ar_AR" : "en_US");
-  }, [page, slug, lang]);
+  }, [page, slug, lang, data]);
 
   /* scroll: to the #anchor if there is one, otherwise to the top */
   useEffect(() => {
@@ -74,7 +78,7 @@ export default function App() {
     }), { threshold: 0, rootMargin: "0px 0px -6% 0px" });
     document.querySelectorAll(".rv:not(.in)").forEach(el => observer.observe(el));
     return () => observer.disconnect();
-  }, [path, lang]);
+  }, [path, lang, data]);
 
   return (
     <>

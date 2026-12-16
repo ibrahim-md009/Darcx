@@ -2887,7 +2887,7 @@ html {
 @supports (grid-template-rows: subgrid) {
   @media (min-width: 981px) {
     .pk-grid {
-      grid-template-rows: repeat(6, auto);
+      grid-template-rows: repeat(12, auto);
     }
     .pk-card {
       display: grid;
@@ -3950,4 +3950,16 @@ html {
 .wd.in > span { opacity: 1; transform: none; filter: none; }
 @media (prefers-reduced-motion: reduce) {
   .wd > span { opacity: 1; transform: none; filter: none; transition: none; }
+}
+
+
+/* v24 — the packages band starts with a straight edge: no curved horizon, no hairline, no tint above it */
+.pk { border-top-left-radius: 0; border-top-right-radius: 0; box-shadow: none; }
+.sv-intro::after { display: none; }
+
+/* five packages on desktop: three on the first row, two centred below */
+@media (min-width: 981px) {
+  .pk-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pk-card { grid-column: span 2; }
+  .pk-card:nth-child(4) { grid-column: 2 / span 2; }
 }

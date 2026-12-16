@@ -56,7 +56,7 @@ export default function Home() {
               <div className="pkb-offer">
                 <span className="pkb-name">{localize(featured.name)}</span>
                 <div className="pkb-price">
-                  <s dir="ltr"><span className="sr">{t("pk_was")}: </span>{featured.currency}{featured.original}</s>
+                  {featured.original != null && <s dir="ltr"><span className="sr">{t("pk_was")}: </span>{featured.currency}{featured.original}</s>}
                   <b dir="ltr"><span className="sr">{t("pk_now")}: </span>{featured.currency}{featured.price}</b>
                 </div>
                 {featured.offer && <span className="pkb-note">{t("pk_offer")}</span>}

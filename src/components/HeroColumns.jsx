@@ -1,3 +1,4 @@
+import { asset } from "../lib/asset.js";
 import { useApp } from "../context.jsx";
 
 /* Next to the hero text (desktop with a mouse only, see .hcol in styles.css): two columns of real screenshots of our projects,
@@ -10,7 +11,7 @@ export default function HeroColumns() {
   const first = cards.filter((_, index) => index % 2 === 0), second = cards.filter((_, index) => index % 2 === 1);
   const column = list => [...list, ...list].map((card, index) => (
     <div className="hcol-card" key={card.key + index}>
-      <img src={"/" + card.src} alt="" loading="lazy" decoding="async" draggable="false" />
+      <img src={asset(card.src)} alt="" loading="lazy" decoding="async" draggable="false" />
       <span>{card.name}</span>
     </div>
   ));

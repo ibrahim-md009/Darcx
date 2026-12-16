@@ -5,8 +5,9 @@ import Carousel from "../components/Carousel.jsx";
 
 export default function Project() {
   const { slug } = useParams();
-  const { t, localize, data } = useApp();
+  const { t, localize, data, syncing } = useApp();
   const projectIndex = data.projects.findIndex(item => item.slug === slug);
+  if (projectIndex < 0 && syncing) return null;
   if (projectIndex < 0) return <PageHead title={t("nf_t")} sub={t("nf_p")} />;
   const project = data.projects[projectIndex], nextProject = data.projects[(projectIndex + 1) % data.projects.length];
   return (

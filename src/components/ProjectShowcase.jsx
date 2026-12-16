@@ -1,3 +1,4 @@
+import { asset } from "../lib/asset.js";
 import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "../context.jsx";
@@ -41,7 +42,7 @@ function ProjectShow({ project, shots, index, hidden }) {
             onPointerDown={event => onPointerDown(event, i)}
             onClick={event => onClick(event, i)}
           >
-            <img src={"/" + src} alt={localize(project.name) + " " + (i + 1)} loading={index === 0 ? "eager" : "lazy"} decoding="async" draggable="false" />
+            <img src={asset(src)} alt={localize(project.name) + " " + (i + 1)} loading={index === 0 ? "eager" : "lazy"} decoding="async" draggable="false" />
           </Link>
         ))}
       </div>

@@ -1,3 +1,4 @@
+import { asset } from "../lib/asset.js";
 import { Fragment, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "../context.jsx";
@@ -25,7 +26,7 @@ export const serviceIcons = {
 export function Preview({ project, big }) {
   const { localize } = useApp();
   if (project.shots && project.shots[0])
-    return <div className="pv pv-img" style={{ "--ac": project.accent }}><img src={"/" + project.shots[0]} alt={localize(project.name)} loading="lazy" /></div>;
+    return <div className="pv pv-img" style={{ "--ac": project.accent }}><img src={asset(project.shots[0])} alt={localize(project.name)} loading="lazy" /></div>;
   const isWebProject = project.kind === "web";
   return (
     <div className={"pv " + (isWebProject ? "pv-web" : "pv-sys") + (big ? " pv-big" : "")} style={{ "--ac": project.accent }}>
