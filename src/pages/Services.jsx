@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "../context.jsx";
 import { Arrow, PageHead, serviceIcons } from "../components/ui.jsx";
@@ -14,8 +15,29 @@ const cardIcons = {
 /* Order of the page: 1 short introduction · 2 Our packages · 3 Additional services · 4 contact call to action.
    Prices, package features and extra services all come from data.js (packages / extras). */
 
-function Price({ pack }) {
+function Price({ pack, plan, setPlan }) {
   const { t } = useApp();
+  const billing = pack.billing;
+  if (billing) {
+    const saving = billing.monthly * 12 - billing.yearly;
+    const percent = billing.monthly ? Math.round((saving / (billing.monthly * 12)) * 100) : 0;
+    return (
+      <>
+        <div className="pk-plan" role="radiogroup" aria-label={t("pk_sub")}>
+          {["monthly", "yearly"].map(key => (
+            <button key={key} type="button" role="radio" aria-checked={plan === key} className={plan === key ? "on" : ""} onClick={() => setPlan(key)}>
+              {t("pk_" + key)}{key === "yearly" && percent > 0 && <i dir="ltr">-{percent}%</i>}
+            </button>
+          ))}
+        </div>
+        <div className="pk-price">
+          <b className="pk-now" dir="ltr"><span className="sr">{t("pk_now")}: </span>{pack.currency}{billing[plan]}</b>
+          <span className="pk-per">{t(plan === "yearly" ? "pk_per_year" : "pk_per_month")}</span>
+        </div>
+        {plan === "yearly" && saving > 0 && <span className="pk-offer pk-save">{t("pk_save").replace("{amount}", pack.currency + saving)}</span>}
+      </>
+    );
+  }
   return (
     <div className="pk-price">
       {pack.original != null && (
@@ -33,21 +55,31 @@ function Price({ pack }) {
 function PackageCard({ pack, index = 0 }) {
   const { t, localize, data } = useApp();
   const nameId = "pk-" + pack.id;
+  const [plan, setPlan] = useState("monthly");
   const whatsapp = data.contact.whatsapp;
   /* the order button opens WhatsApp directly with a ready message (number comes from data.contact.whatsapp);
      without a WhatsApp number it falls back to the contact form */
-  const message = localize(pack.wa).replace("{price}", pack.price).replace("{original}", pack.original);
+  const message = localize(pack.wa)
+    .replace("{price}", pack.billing ? pack.billing[plan] : pack.price)
+    .replace("{original}", pack.original)
+    .replace("{plan}", pack.billing ? t("pk_" + plan) : "");
   const orderProps = whatsapp
     ? { href: "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(message), target: "_blank", rel: "noopener noreferrer" }
     : { href: "/contact?service=" + pack.service + "&ask=" + pack.id };
   return (
-    <article className={"pk-card rv" + (pack.featured ? " is-feat" : "")} style={{ "--d": index * 0.1 + "s" }} aria-labelledby={nameId}>
+    <article className={"pk-card rv" + (pack.featured ? " is-feat" : "") + (pack.billing ? " is-sub" : "")} style={{ "--d": index * 0.1 + "s" }} aria-labelledby={nameId}>
       <header className="pk-head">
+        {pack.billing && (
+          <span className="pk-tag">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 0 1 10.2-4.3L16 7.5M16 10a6 6 0 0 1-10.2 4.3L4 12.5M16 3.5v4h-4M4 16.5v-4h4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            {t("pk_sub")}
+          </span>
+        )}
         <h3 id={nameId}>{localize(pack.name)}</h3>
         <p>{localize(pack.desc)}</p>
       </header>
-      <Price pack={pack} />
-      {pack.offer && <span className="pk-offer">{t("pk_offer")}</span>}
+      <Price pack={pack} plan={plan} setPlan={setPlan} />
+      {pack.offer && !pack.billing && <span className="pk-offer">{t("pk_offer")}</span>}
       <ul className="pk-list">
         {localize(pack.features).map(feature => <li key={feature}>{feature}</li>)}
       </ul>

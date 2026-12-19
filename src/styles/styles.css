@@ -3963,3 +3963,70 @@ html {
   .pk-card { grid-column: span 2; }
   .pk-card:nth-child(4) { grid-column: 2 / span 2; }
 }
+
+/* ---- subscription package ---- */
+.pk-card.is-sub {
+  border-color: var(--blue);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--blue) 14%, var(--surf)), var(--surf) 75%);
+}
+.pk-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-block-end: 10px;
+  padding: 2px 11px;
+  border-radius: var(--rad);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--blue);
+}
+.pk-tag svg {
+  width: 14px;
+  height: 14px;
+}
+.pk-plan {
+  display: flex;
+  gap: 2px;
+  margin-block-start: 14px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: var(--rad);
+}
+.pk-plan button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  border: 0;
+  border-radius: calc(var(--rad) - 3px);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.pk-plan button.on {
+  background: var(--blue);
+  color: var(--ink);
+}
+.pk-plan i {
+  font-style: normal;
+  font-size: 0.7rem;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+.pk-per {
+  color: var(--mut);
+  font-size: 0.95rem;
+}
+.pk-save {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--blue) 24%, transparent);
+}

@@ -254,8 +254,8 @@ const DARCX_DATA = {
         q: null,
         keys: ["منيو", "منيو الكتروني", "منيو رقمي", "قائمه طعام", "قائمه المطعم", "باركود", "qr", "qr code", "كيو ار", "menu", "qr menu", "digital menu", "restaurant menu"],
         a: {
-          ar: "عندنا باقة «المنيو الرقمي» للمطاعم والكافيهات 🍽️ منيو تفاعلي بصور وأسعار وتصنيفات، مع QR Code خاص بمطعمك ولوحة تحكم تعدّل منها الأسعار والأصناف في أي وقت. دفعة واحدة بدون اشتراك شهري.",
-          en: "We have a QR Menu package for restaurants and cafés 🍽️ An interactive menu with photos, prices and categories, a QR code for your place and a dashboard to edit prices and items any time. One-time payment, no monthly subscription.",
+          ar: "عندنا باقة «المنيو الرقمي» للمطاعم والكافيهات 🍽️ منيو تفاعلي بصور وأسعار وتصنيفات، مع QR Code خاص بمطعمك ولوحة تحكم تعدّل منها الأسعار والأصناف في أي وقت. بنظام الاشتراك (شهري أو سنوي)، والأسعار في صفحة الباقات.",
+          en: "We have a QR Menu package for restaurants and cafés 🍽️ An interactive menu with photos, prices and categories, a QR code for your place and a dashboard to edit prices and items any time. Offered as a subscription (monthly or yearly); prices are on the Packages page.",
         },
         go: { to: "/services", label: { ar: "باقة المنيو", en: "QR Menu package" } },
         wa: true,
@@ -630,7 +630,6 @@ const DARCX_DATA = {
 
   /* ---- Homepage banner: id of the package it promotes (price / offer are read from `packages`) ---- */
   featuredPackage: "business",
-
   /* ---- Packages. Prices live ONLY here (original = struck through, price = promotional).
      `offer: true` shows the launch-offer label; Custom Solutions has no offer label until one is confirmed. ---- */
   packages: [
@@ -683,7 +682,8 @@ const DARCX_DATA = {
       offer: false,
       currency: "$",
       original: null,
-      price: 99,
+      price: 5,
+      billing: { monthly: 5, yearly: 50 } /* subscription: shown with a monthly / yearly switch */,
       name: { ar: "المنيو الرقمي", en: "QR Menu" },
       desc: {
         ar: "حوّل قائمة مطعمك إلى تجربة رقمية تفاعلية، يتصفحها عملاؤك بسهولة بمسح QR Code.",
@@ -700,7 +700,7 @@ const DARCX_DATA = {
           "تعديل الأسعار والأصناف في أي وقت",
           "دعم أكثر من لغة",
           "تصميم متجاوب مع جميع الهواتف",
-          "دفعة واحدة فقط، بدون اشتراك شهري، مع وصول دائم للمنيو ولوحة التحكم وفق شروط استمرارية الاستضافة والخدمات الخارجية",
+          "اشتراك شهري أو سنوي، والسنوي يوفّر عليك شهرين",
         ],
         en: [
           "An interactive digital menu made for the restaurant",
@@ -712,13 +712,13 @@ const DARCX_DATA = {
           "Edit prices and items any time",
           "Multi-language support",
           "Responsive design for all phones",
-          "One-time payment, no monthly subscription, with lasting access to the menu and dashboard, subject to the continuity terms of hosting and external services",
+          "Monthly or yearly subscription; the yearly plan saves you two months",
         ],
       },
       /* WhatsApp message the order button opens ({price} / {original} come from this package) */
       wa: {
-        ar: "مرحباً فريق DARCX، أرغب بطلب باقة المنيو الرقمي بسعر {price} دولار. أريد معرفة الخطوات التالية.",
-        en: "Hello DARCX team, I'd like to order the QR Menu package at ${price}. Please let me know the next steps.",
+        ar: "مرحباً فريق DARCX، أرغب بالاشتراك في باقة المنيو الرقمي ({plan}) بسعر {price} دولار. أريد معرفة الخطوات التالية.",
+        en: "Hello DARCX team, I'd like to subscribe to the QR Menu package ({plan}) at ${price}. Please let me know the next steps.",
       },
       cta: { ar: "اطلب هذه الباقة", en: "Order This Package" },
     },
@@ -1098,6 +1098,12 @@ const DARCX_DATA = {
       pk_was: "السعر الأصلي",
       pk_now: "السعر الترويجي",
       pk_offer: "عرض الإطلاق لأول 5 عملاء",
+      pk_sub: "اشتراك",
+      pk_monthly: "شهري",
+      pk_yearly: "سنوي",
+      pk_per_month: "/ شهرياً",
+      pk_per_year: "/ سنوياً",
+      pk_save: "وفّر {amount} مقارنة بالدفع الشهري",
       add_t: "خدمات إضافية",
       add_p: "تحتاج خدمة واحدة فقط؟ يمكنك طلب هذه الخدمات بشكل مستقل عن الباقات.",
       add_price: "تواصل معنا لمعرفة السعر",
@@ -1220,6 +1226,12 @@ const DARCX_DATA = {
       pk_was: "Original price",
       pk_now: "Promotional price",
       pk_offer: "Launch offer for the first 5 clients",
+      pk_sub: "Subscription",
+      pk_monthly: "Monthly",
+      pk_yearly: "Yearly",
+      pk_per_month: "/ month",
+      pk_per_year: "/ year",
+      pk_save: "Save {amount} vs. paying monthly",
       add_t: "Additional services",
       add_p: "Only need one piece? These services are available on their own, separately from the packages.",
       add_price: "Contact us for pricing",

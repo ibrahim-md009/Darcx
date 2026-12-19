@@ -110,13 +110,13 @@ export function makeGuide(data, lang) {
   const list = lines => lines.map(line => "• " + line).join("\n");
   const wa = data.contact?.whatsapp;
   const waLink = message => (wa ? "https://wa.me/" + wa + "?text=" + encodeURIComponent(message) : null);
-  const fill = (template, pkg) => loc(template).replace("{price}", pkg.price).replace("{original}", pkg.original);
+  const fill = (template, pkg) => loc(template).replace("{price}", pkg.billing ? pkg.billing.monthly : pkg.price).replace("{original}", pkg.original).replace("{plan}", pkg.billing ? L("اشتراك شهري", "monthly plan") : "");
   const packages = data.packages || [];
   const projects = data.projects || [];
   const extras = data.extras || [];
   const withFeature = (pkg, pattern) => (loc({ [lang]: pkg.features?.[lang]?.find(feature => pattern.test(feature)) }) || null);
   const priceText = pkg =>
-    pkg.offer ? L(`${pkg.price}$ بدل ${pkg.original}$ (سعر الإطلاق)`, `$${pkg.price} instead of $${pkg.original} (launch price)`) : `${pkg.price}$`.replace(/^(\d+)\$$/, lang === "ar" ? "$1$" : "$$$1");
+    pkg.billing ? L(`${pkg.billing.monthly}$ شهرياً أو ${pkg.billing.yearly}$ سنوياً (اشتراك)`, `$${pkg.billing.monthly}/month or $${pkg.billing.yearly}/year (subscription)`) : pkg.offer ? L(`${pkg.price}$ بدل ${pkg.original}$ (سعر الإطلاق)`, `$${pkg.price} instead of $${pkg.original} (launch price)`) : `${pkg.price}$`.replace(/^(\d+)\$$/, lang === "ar" ? "$1$" : "$$$1");
   /* a list of answers = several variants: they come in a shuffled order and none repeats until all were used */
   const bags = new Map(), lastPick = new Map();
   const pickVariant = (owner, variants) => {
