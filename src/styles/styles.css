@@ -2896,7 +2896,7 @@ html {
       row-gap: 0;
     }
     .pk-head { grid-row: 1; }
-    .pk-price { grid-row: 2; }
+    .pk-price, .pk-bill { grid-row: 2; }
     .pk-offer { grid-row: 3; }
     .pk-list { grid-row: 4; }
     .pk-disc { grid-row: 5; }
@@ -4027,6 +4027,16 @@ html {
   font-size: 0.95rem;
 }
 .pk-save {
+  display: inline-block;
+  margin-block-start: 10px;
+  padding: 2px 11px;
+  border-radius: var(--rad);
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.6;
   color: var(--fg);
   background: color-mix(in srgb, var(--blue) 24%, transparent);
+}
+.pk-save.off {
+  visibility: hidden; /* keeps its space, so the card does not change height when switching plans */
 }

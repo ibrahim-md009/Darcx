@@ -22,7 +22,7 @@ function Price({ pack, plan, setPlan }) {
     const saving = billing.monthly * 12 - billing.yearly;
     const percent = billing.monthly ? Math.round((saving / (billing.monthly * 12)) * 100) : 0;
     return (
-      <>
+      <div className="pk-bill">
         <div className="pk-plan" role="radiogroup" aria-label={t("pk_sub")}>
           {["monthly", "yearly"].map(key => (
             <button key={key} type="button" role="radio" aria-checked={plan === key} className={plan === key ? "on" : ""} onClick={() => setPlan(key)}>
@@ -34,8 +34,8 @@ function Price({ pack, plan, setPlan }) {
           <b className="pk-now" dir="ltr"><span className="sr">{t("pk_now")}: </span>{pack.currency}{billing[plan]}</b>
           <span className="pk-per">{t(plan === "yearly" ? "pk_per_year" : "pk_per_month")}</span>
         </div>
-        {plan === "yearly" && saving > 0 && <span className="pk-offer pk-save">{t("pk_save").replace("{amount}", pack.currency + saving)}</span>}
-      </>
+        {saving > 0 && <span className={"pk-save" + (plan === "yearly" ? "" : " off")} aria-hidden={plan !== "yearly"}>{t("pk_save").replace("{amount}", pack.currency + saving)}</span>}
+      </div>
     );
   }
   return (
