@@ -1,16 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "../context.jsx";
-import { Arrow, PageHead, serviceIcons } from "../components/ui.jsx";
-
-/* small icons for the four category cards (same line style as the rest of the site) */
-const outline = { fill: "none", stroke: "currentColor", strokeWidth: 2.4, strokeLinecap: "round", strokeLinejoin: "round" };
-const cardIcons = {
-  websites: serviceIcons.websites,
-  dashboards: serviceIcons.dashboards,
-  systems: serviceIcons.systems,
-  stores: <svg viewBox="0 0 48 48"><path d="M9 18h30l-2.500 20a3 3 0 0 1-3 2.500H14.500a3 3 0 0 1-3-2.500L9 18z" {...outline} /><path d="M17 18v-3a7 7 0 0 1 14 0v3" {...outline} /></svg>,
-};
+import { Arrow, PageHead, serviceIcon } from "../components/ui.jsx";
 
 /* Order of the page: 1 short introduction · 2 Our packages · 3 Additional services · 4 contact call to action.
    Prices, package features and extra services all come from data.js (packages / extras). */
@@ -105,7 +96,7 @@ export default function Services() {
             {data.serviceCards.map((card, index) => (
               <li key={card.id} id={card.id} className="sv-card rv" style={{ "--ac": card.accent, "--d": index * 0.06 + "s" }}>
                 {card.id === "systems" && <span id="mobile" aria-hidden="true" />}
-                <span className="sv-ico">{cardIcons[card.id]}</span>
+                <span className="sv-ico">{serviceIcon(card)}</span>
                 <h2>{localize(card.name)}</h2>
                 <p>{localize(card.desc)}</p>
               </li>

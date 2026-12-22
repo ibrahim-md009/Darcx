@@ -164,7 +164,9 @@ export function makeGuide(data, lang) {
       const tech = project.tech || [];
       const byKind = project.kind === "system"
         ? L(`${name} برنامج مبني بـ Flutter ولغة Dart 📱`, `${name} is a program built with Flutter and the Dart language 📱`)
-        : L(`${name} موقع مبني بتقنيات الويب، وعلى رأسها React ⚛️`, `${name} is a website built with web technologies, mainly React ⚛️`);
+        : project.kind === "web"
+        ? L(`${name} موقع مبني بتقنيات الويب، وعلى رأسها React ⚛️`, `${name} is a website built with web technologies, mainly React ⚛️`)
+        : L(`تفاصيل ${name} في صفحته 👀`, `The details of ${name} are on its page 👀`);
       const known = tech.length
         ? L(`${name} مبني باستخدام: ${tech.join("، ")} 🛠️`, `${name} is built with: ${tech.join(", ")} 🛠️`)
         : byKind;

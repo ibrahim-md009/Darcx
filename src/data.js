@@ -917,6 +917,12 @@ const DARCX_DATA = {
   ],
 
   /* ---- Services page: four compact category cards (icon key is drawn in Services.jsx) ---- */
+  /* ---- Project categories ---- */
+  projectTypes: [
+    { id: "web", name: { ar: "مواقع إلكترونية", en: "Websites" } },
+    { id: "system", name: { ar: "أنظمة إدارة", en: "Business systems" } },
+  ],
+
   serviceCards: [
     {
       id: "websites",
@@ -1126,8 +1132,6 @@ const DARCX_DATA = {
       f_all: "الكل",
       like: "أعجبني هذا العمل",
       unlike: "إلغاء الإعجاب",
-      f_web: "مواقع إلكترونية",
-      f_sys: "أنظمة إدارة",
       d_overview: "نظرة عامة",
       d_features: "أبرز المزايا",
       d_tech: "التقنيات",
@@ -1254,8 +1258,6 @@ const DARCX_DATA = {
       f_all: "All",
       like: "I like this project",
       unlike: "Remove like",
-      f_web: "Websites",
-      f_sys: "Business systems",
       d_overview: "Overview",
       d_features: "Main features",
       d_tech: "Technologies",

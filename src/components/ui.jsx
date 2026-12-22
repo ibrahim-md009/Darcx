@@ -19,8 +19,11 @@ export const serviceIcons = {
   websites: makeIcon(<><rect x="6" y="9" width="36" height="30" rx="5" {...outline} /><path d="M6 17h36" stroke="currentColor" strokeWidth="2.4" /><circle cx="12" cy="13" r="1.3" fill="currentColor" /><circle cx="17" cy="13" r="1.3" fill="currentColor" /></>),
   dashboards: makeIcon(<><rect x="6" y="8" width="36" height="32" rx="5" {...outline} /><path d="M16 33V24M24 33V16M32 33V21" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></>),
   mobile: makeIcon(<><rect x="14" y="5" width="20" height="38" rx="5" {...outline} /><path d="M21 37h6" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></>),
-  systems: makeIcon(<><rect x="7" y="7" width="14" height="14" rx="4" {...outline} /><rect x="27" y="7" width="14" height="14" rx="4" {...outline} /><rect x="7" y="27" width="14" height="14" rx="4" {...outline} /><circle cx="34" cy="34" r="7" {...outline} /></>)
+  systems: makeIcon(<><rect x="7" y="7" width="14" height="14" rx="4" {...outline} /><rect x="27" y="7" width="14" height="14" rx="4" {...outline} /><rect x="7" y="27" width="14" height="14" rx="4" {...outline} /><circle cx="34" cy="34" r="7" {...outline} /></>),
+  stores: makeIcon(<><path d="M9 18h30l-2.500 20a3 3 0 0 1-3 2.500H14.500a3 3 0 0 1-3-2.500L9 18z" {...outline} strokeLinejoin="round" /><path d="M17 18v-3a7 7 0 0 1 14 0v3" {...outline} strokeLinecap="round" /></>)
 };
+/* the icon chosen in the dashboard, else the one matching the id, else a general one */
+export const serviceIcon = item => serviceIcons[item.icon] || serviceIcons[item.id] || serviceIcons.websites;
 
 /* generated preview used until real screenshots are added to data.js */
 export function Preview({ project, big }) {
@@ -87,7 +90,7 @@ export function ServiceCard({ service, index }) {
   const { localize } = useApp();
   return (
     <Link className="scard rv" style={{ "--ac": service.accent, "--d": index * 0.07 + "s" }} to={"/services#" + service.id}>
-      <span className="sicon">{serviceIcons[service.id]}</span>
+      <span className="sicon">{serviceIcon(service)}</span>
       <h3>{localize(service.name)}</h3>
       <p>{localize(service.desc)}</p>
     </Link>

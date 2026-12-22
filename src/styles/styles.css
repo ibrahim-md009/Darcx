@@ -3698,7 +3698,7 @@ html {
 .stk-card {
   --p: 0;
   position: sticky;
-  inset-block-start: calc(var(--bar-h) + 24px + var(--i) * 18px);
+  inset-block-start: calc(var(--bar-h) + 24px + min(var(--i), 4) * 18px);
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-areas: "icon title" "text text";
@@ -3738,7 +3738,7 @@ html {
 @media (max-width: 900px) {
   .stk-in { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .stk-head { position: static; }
-  .stk-card { inset-block-start: calc(var(--bar-h) + 14px + var(--i) * 12px); min-height: 0; }
+  .stk-card { inset-block-start: calc(var(--bar-h) + 14px + min(var(--i), 4) * 12px); min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stk-card { position: relative; inset-block-start: auto; transform: none; filter: none; margin-block-end: 16px; }
@@ -3859,13 +3859,14 @@ html {
 .filters {
   position: relative;
   display: inline-flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 0;
   max-width: 100%;
   padding: 4px;
   background: var(--surf);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 26px;
   overflow: hidden;          /* the capsule can never leave its track */
   touch-action: pan-y;       /* a sideways drag moves the capsule; vertical scrolling still scrolls the page */
   -webkit-user-select: none;
@@ -3875,10 +3876,10 @@ html {
 }
 .filters .pill {
   position: absolute;
-  inset-block: 4px;
+  top: 4px;
   background: var(--fg);
   border-radius: 999px;
-  transition: left 0.45s cubic-bezier(0.3, 1.15, 0.4, 1), width 0.45s var(--ease);
+  transition: left 0.45s cubic-bezier(0.3, 1.15, 0.4, 1), top 0.45s var(--ease), width 0.45s var(--ease), height 0.45s var(--ease);
 }
 .filters .chipf {
   position: relative;

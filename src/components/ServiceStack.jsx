@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { useApp } from "../context.jsx";
-import { Arrow, serviceIcons } from "./ui.jsx";
+import { Arrow, serviceIcon } from "./ui.jsx";
 
 /* "What we build": the four services as cards that pile up while you scroll.
    Each card sticks under the header a little lower than the one before it (CSS: position sticky), so the next card slides over it.
@@ -46,7 +46,7 @@ export default function ServiceStack() {
           {data.services.map((service, index) => (
             <Link key={service.id} className="stk-card" style={{ "--ac": service.accent, "--i": index }} to={"/services#" + service.id}>
               <span className="stk-no" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <span className="sicon">{serviceIcons[service.id]}</span>
+              <span className="sicon">{serviceIcon(service)}</span>
               <h3>{localize(service.name)}</h3>
               <p>{localize(service.desc)}</p>
             </Link>

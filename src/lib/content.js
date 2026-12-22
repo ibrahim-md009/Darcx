@@ -3,6 +3,7 @@
    - on every visit we read one tiny document (site/meta); the full content is downloaded only if `version` changed
    - if Firebase is unreachable, the site keeps working with the cached copy or with data.js */
 import defaults from "../data.js";
+import { projectTypes } from "./projectTypes.js";
 import { firebaseConfig } from "./firebaseConfig.js";
 
 const KEY = "dx-content";
@@ -33,6 +34,7 @@ function merge(remote) {
   out.extras = list(out.extras).filter(e => e?.id).map(e => ({ ...e, name: text(e.name), desc: text(e.desc) }));
   out.showcase = list(out.showcase).map(s => ({ ...s, shots: list(s?.shots) }));
   out.stack = list(out.stack);
+  out.projectTypes = projectTypes(remote).map(type => ({ ...type, name: text(type.name) }));
   if (!list(out.services).length) out.services = defaults.services;
   if (!list(out.serviceCards).length) out.serviceCards = defaults.serviceCards;
   return out;
